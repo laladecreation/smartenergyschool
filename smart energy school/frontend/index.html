@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Smart Energy – Энергоэффективная школа</title>
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Chart.js (график) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Smart Energy – НИШ</h1>
+      <p class="subtitle">Мониторинг и оптимизация энергопотребления</p>
+    </div>
+
+    <div class="controls">
+      <button id="toggleFont" class="btn">Шрифт для дислексии</button>
+      <button id="toggleTTS" class="btn">Озвучка: выкл</button>
+    </div>
+  </header>
+
+  <main class="grid">
+    <section class="card">
+      <h2>Дашборд потребления</h2>
+      <p id="summary" class="muted">Загрузка данных...</p>
+      <canvas id="energyChart" height="120"></canvas>
+    </section>
+
+    <section class="card">
+      <h2>AI-прогноз (24 часа)</h2>
+      <p class="muted">Прогноз строится на основе последних данных.</p>
+      <canvas id="forecastChart" height="120"></canvas>
+    </section>
+
+    <section class="card">
+      <h2>Рекомендации по экономии</h2>
+      <ul id="recoList" class="list"></ul>
+      <button id="readRecos" class="btn btn-secondary">Озвучить рекомендации</button>
+    </section>
+
+    <section class="card">
+      <h2>Gamification: рейтинг классов</h2>
+      <table class="table">
+        <thead>
+          <tr><th>#</th><th>Класс</th><th>Баллы</th><th>Сэкономлено (kWh)</th></tr>
+        </thead>
+        <tbody id="leaderboardBody"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer class="footer muted">
+    MVP для хакатона: данные симулируются, но архитектура готова для реальных датчиков/счетчиков.
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

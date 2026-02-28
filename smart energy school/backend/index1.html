@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Energy - Энергоэффективная школа будущего</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+</head>
+<body>
+    <div class="app">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">⚡</div>
+                <h1>Smart Energy</h1>
+            </div>
+            
+            <nav class="menu">
+                <a href="#dashboard" class="menu-item active" data-section="dashboard">
+                    <span class="icon">📊</span>
+                    <span class="label">Дашборд</span>
+                </a>
+                <a href="#forecast" class="menu-item" data-section="forecast">
+                    <span class="icon">🔮</span>
+                    <span class="label">Прогноз</span>
+                </a>
+                <a href="#recommendations" class="menu-item" data-section="recommendations">
+                    <span class="icon">💡</span>
+                    <span class="label">Рекомендации</span>
+                </a>
+                <a href="#leaderboard" class="menu-item" data-section="leaderboard">
+                    <span class="icon">🏆</span>
+                    <span class="label">Рейтинг классов</span>
+                </a>
+                <a href="#analytics" class="menu-item" data-section="analytics">
+                    <span class="icon">📈</span>
+                    <span class="label">Аналитика</span>
+                </a>
+                <a href="#profile" class="menu-item" data-section="profile">
+                    <span class="icon">👤</span>
+                    <span class="label">Профиль</span>
+                </a>
+            </nav>
+
+            <div class="eco-badge">
+                <span class="badge-icon">🌱</span>
+                <span class="badge-text">Эко-дружелюбно</span>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-title">
+                    <h2>Энергоэффективная школа будущего</h2>
+                    <p class="subtitle">Система мониторинга и оптимизации энергопотребления</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn-eco-day" id="ecoModeBtn">🌍 Режим Эко-дня</button>
+                    <div class="user-profile" id="headerUserProfile">
+                        <img src="https://via.placeholder.com/40" alt="Профиль">
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="section active">
+                <div class="container">
+                    <!-- Quick Stats -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <h3>Потребление сегодня</h3>
+                                <span class="stat-trend up">↑ +10%</span>
+                            </div>
+                            <div class="stat-value">120 кВт·ч</div>
+                            <div class="stat-note">Боль��е чем вчера на 12 кВт·ч</div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <h3>Месячный бюджет</h3>
+                                <span class="stat-trend down">↓ -5%</span>
+                            </div>
+                            <div class="stat-value">2,450 кВт·ч</div>
+                            <div class="stat-note">Осталось: 2 дня нормального расхода</div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <h3>Средняя цена</h3>
+                            </div>
+                            <div class="stat-value">12.8₸</div>
+                            <div class="stat-note">за 1 кВт·ч сегодня</div>
+                        </div>
+
+                        <div class="stat-card eco-highlight">
+                            <div class="stat-header">
+                                <h3>Возможная экономия</h3>
+                            </div>
+                            <div class="stat-value">18 кВт·ч</div>
+                            <div class="stat-note">14.8% от суточного бюджета</div>
+                        </div>
+                    </div>
+
+                    <!-- Main Chart -->
+                    <div class="chart-section">
+                        <div class="section-header">
+                            <h3>Потребление энергии по часам</h3>
+                            <div class="chart-controls">
+                                <button class="btn-small active" data-period="day">День</button>
+                                <button class="btn-small" data-period="week">Неделя</button>
+                                <button class="btn-small" data-period="month">Месяц</button>
+                            </div>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="consumptionChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Zone Breakdown -->
+                    <div class="zones-section">
+                        <div class="section-header">
+                            <h3>Потребление по зонам</h3>
+                        </div>
+                        <div class="zones-grid">
+                            <div class="zone-card">
+                                <div class="zone-header">
+                                    <h4>Классные комнаты</h4>
+                                    <span class="zone-badge">45%</span>
+                                </div>
+                                <div class="zone-consumption">54 кВт·ч</div>
+                                <div class="zone-bar">
+                                    <div class="zone-bar-fill" style="width: 45%"></div>
+                                </div>
+                                <div class="zone-details">
+                                    <span>Среднее на класс: 4.5 кВт·ч</span>
+                                </div>
+                            </div>
+
+                            <div class="zone-card">
+                                <div class="zone-header">
+                                    <h4>Спортзал</h4>
+                                    <span class="zone-badge">20%</span>
+                                </div>
+                                <div class="zone-consumption">24 кВт·ч</div>
+                                <div class="zone-bar">
+                                    <div class="zone-bar-fill" style="width: 20%"></div>
+                                </div>
+                                <div class="zone-details">
+                                    <span>В основном: освещение</span>
+                                </div>
+                            </div>
+
+                            <div class="zone-card">
+                                <div class="zone-header">
+                                    <h4>Столовая</h4>
+                                    <span class="zone-badge">18%</span>
+                                </div>
+                                <div class="zone-consumption">21.6 кВт·ч</div>
+                                <div class="zone-bar">
+                                    <div class="zone-bar-fill" style="width: 18%"></div>
+                                </div>
+                                <div class="zone-details">
+                                    <span>Холодильники, плиты</span>
+                                </div>
+                            </div>
+
+                            <div class="zone-card">
+                                <div class="zone-header">
+                                    <h4>Библиотека</h4>
+                                    <span class="zone-badge">17%</span>
+                                </div>
+                                <div class="zone-consumption">20.4 кВт·ч</div>
+                                <div class="zone-bar">
+                                    <div class="zone-bar-fill" style="width: 17%"></div>
+                                </div>
+                                <div class="zone-details">
+                                    <span>ПК, системы вентиляции</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Forecast Section -->
+            <section id="forecast" class="section">
+                <div class="container">
+                    <div class="section-header">
+                        <h3>AI-Прогноз потребления энергии</h3>
+                        <p class="subtitle">На основе исторических данных, погоды и расписания</p>
+                    </div>
+
+                    <div class="forecast-grid">
+                        <div class="forecast-card">
+                            <div class="day-name">Завтра (01 марта)</div>
+                            <div class="forecast-icon">🌤️</div>
+                            <div class="forecast-prediction">
+                                <span class="forecast-value">128 кВт·ч</span>
+                                <span class="forecast-note">Ожидается высокий расход</span>
+                            </div>
+                            <div class="forecast-reason">
+                                <p><strong>Причины:</strong></p>
+                                <ul>
+                                    <li>Много уроков (полный день)</li>
+                                    <li>Холодная погода (-5°С)</li>
+                                    <li>Повышенное отопление</li>
+                                </ul>
+                            </div>
+                            <div class="forecast-recommendation">
+                                <span class="recommendation-badge">💡</span>
+                                Рекомендуется снизить обогрев на 2°С
+                            </div>
+                        </div>
+
+                        <div class="forecast-card">
+                            <div class="day-name">02 марта (Сб)</div>
+                            <div class="forecast-icon">🌧️</div>
+                            <div class="forecast-prediction">
+                                <span class="forecast-value">85 кВт·ч</span>
+                                <span class="forecast-note">Школа закрыта</span>
+                            </div>
+                            <div class="forecast-reason">
+                                <p><strong>Причины:</strong></p>
+                                <ul>
+                                    <li>Выходной день</li>
+                                    <li>Только сторож и сигнализация</li>
+                                    <li>Минимальное отопление</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="forecast-card">
+                            <div class="day-name">03 марта (Вс)</div>
+                            <div class="forecast-icon">☀️</div>
+                            <div class="forecast-prediction">
+                                <span class="forecast-value">82 кВт·ч</span>
+                                <span class="forecast-note">Нормальный расход</span>
+                            </div>
+                            <div class="forecast-reason">
+                                <p><strong>Причины:</strong></p>
+                                <ul>
+                                    <li>Выходной день</li>
+                                    <li>Теплая погода (+2°С)</li>
+                                    <li>Дежурное оборудование</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="forecast-card">
+                            <div class="day-name">Неделя (04-08 марта)</div>
+                            <div class="forecast-icon">📊</div>
+                            <div class="forecast-prediction">
+                                <span class="forecast-value">765 кВт·ч</span>
+                                <span class="forecast-note">На 8% выше нормы</span>
+                            </div>
+                            <div class="forecast-reason">
+                                <p><strong>Прогноз:</strong></p>
+                                <ul>
+                                    <li>Весь день работает школа</li>
+                                    <li>Средняя температура -2°С</li>
+                                    <li>Испытания оборудования</li>
+                                </ul>
+                            </div>
+                            <div class="forecast-recommendation">
+                                <span class="recommendation-badge">💡</span>
+                                Запланируйте техническое обслуживание на сп. день
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Weekly Chart -->
+                    <div class="chart-section">
+                        <div class="section-header">
+                            <h3>Прогноз на 2 недели</h3>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="forecastChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Recommendations Section -->
+            <section id="recommendations" class="section">
+                <div class="container">
+                    <div class="section-header">
+                        <h3>💡 Рекомендации по экономии</h3>
+                        <p class="subtitle">Практические советы для снижения энергопотребления</p>
+                    </div>
+
+                    <div class="recommendations-list">
+                        <div class="recommendation-item priority-high">
+                            <div class="recommendation-header">
+                                <h4>🔴 КРИТИЧНО: Выключайте проекторы после уроков</h4>
+                                <span class="impact-badge high">Экономия: 15%</span>
+                            </div>
+                            <p class="recommendation-description">
+                                В 32 классах проекторы часто остаются включёнными до конца дня. 
+                                Это потребляет 18 кВт·ч в день.
+                            </p>
+                            <div class="recommendation-stats">
+                                <span class="stat">Текущий расход: 18 кВт·ч/день</span>
+                                <span class="stat">После экономии: 3 кВт·ч/день</span>
+                                <span class="stat">Экономия в год: 5,475 кВт·ч</span>
+                            </div>
+                            <button class="btn-secondary" onclick="alert('Рекомендация принята! Отправлено уведомление в классы.')">
+                                ✅ Принять меры
+                            </button>
+                        </div>
+
+                        <div class="recommendation-item priority-high">
+                            <div class="recommendation-header">
+                                <h4>🟠 Замените обычные лампы на LED</h4>
+                                <span class="impact-badge high">Экономия: 12%</span>
+                            </div>
+                            <p class="recommendation-description">
+                                В библиотеке ещё работают люминесцентные лампы старого образца. 
+                                LED сэкономит до 75% электричества.
+                            </p>
+                            <div class="recommendation-stats">
+                                <span class="stat">Текущий расход: 14.4 кВт·ч/день</span>
+                                <span class="stat">После экономии: 3.6 кВт·ч/день</span>
+                                <span class="stat">Окупится за 8 месяцев</span>
+                            </div>
+                            <button class="btn-secondary">📋 Отправить заявку</button>
+                        </div>
+
+                        <div class="recommendation-item priority-medium">
+                            <div class="recommendation-header">
+                                <h4>🟡 Установите датчики движения в коридорах</h4>
+                                <span class="impact-badge medium">Экономия: 8%</span>
+                            </div>
+                            <p class="recommendation-description">
+                                Коридоры горят в течение всего дня, даже когда там никого нет. 
+                                Датчики движения включат свет только при необходимости.
+                            </p>
+                            <div class="recommendation-stats">
+                                <span class="stat">Потенциальная экономия: 9.6 кВт·ч/ден��</span>
+                                <span class="stat">Инвестиция: ~200,000₸</span>
+                                <span class="stat">Окупится за 14 месяцев</span>
+                            </div>
+                            <button class="btn-secondary">🔧 Заказать монтаж</button>
+                        </div>
+
+                        <div class="recommendation-item priority-medium">
+                            <div class="recommendation-header">
+                                <h4>🟡 Не оставляйте компьютеры включёнными</h4>
+                                <span class="impact-badge medium">Экономия: 6%</span>
+                            </div>
+                            <p class="recommendation-description">
+                                В кабинетах информатики и библиотеке 28 ПК работают даже ночью. 
+                                Режим сна сэкономит энергию.
+                            </p>
+                            <div class="recommendation-stats">
+                                <span class="stat">Текущий расход: 7.2 кВт·ч/день</span>
+                                <span class="stat">После экономии: 1.8 кВт·ч/день</span>
+                                <span class="stat">Экономия в год: 1,971 кВт·ч</span>
+                            </div>
+                            <button class="btn-secondary">⚙️ Настроить энергосбережение</button>
+                        </div>
+
+                        <div class="recommendation-item priority-low">
+                            <div class="recommendation-header">
+                                <h4>🟢 Сократите отопление в пустых кабинетах</h4>
+                                <span class="impact-badge low">Экономия: 4%</span>
+                            </div>
+                            <p class="recommendation-description">
+                                Во время уроков в актовом зале свободные классы отапливаются впустую. 
+                                Это расточительно.
+                            </p>
+                            <div class="recommendation-stats">
+                                <span class="stat">Потенциальная экономия: 4.8 кВт·ч/день</span>
+                                <span class="stat">Комфорт: сохранится</span>
+                                <span class="stat">Экономия в год: 1,752 кВт·ч</span>
+                            </div>
+                            <button class="btn-secondary">🌡️ Скорректировать расписание</button>
+                        </div>
+                    </div>
+
+                    <div class="total-savings">
+                        <h3>Общая потенциальная экономия</h3>
+                        <div class="savings-stats">
+                            <div class="saving-stat">
+                                <span class="value">45%</span>
+                                <span class="label">Снижение расхода</span>
+                            </div>
+                            <div class="saving-stat">
+                                <span class="value">54 кВт·ч</span>
+                                <span class="label">Экономия в день</span>
+                            </div>
+                            <div class="saving-stat">
+                                <span class="value">19,710 кВт·ч</span>
+                                <span class="label">Экономия в год</span>
+                            </div>
+                            <div class="saving-stat">
+                                <span class="value">252,288₸</span>
+                                <span class="label">Экономия денег</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Leaderboard Section -->
+            <section id="leaderboard" class="section">
+                <div class="container">
+                    <div class="section-header">
+                        <h3>🏆 Рейтинг классов по экономии энергии</h3>
+                        <p class="subtitle">Геймификация: соревнование за лучшую энергоэффективность</p>
+                    </div>
+
+                    <div class="leaderboard-container">
+                        <div class="leaderboard-view">
+                            <div class="leaderboard-header">
+                                <div class="col-rank">Место</div>
+                                <div class="col-name">Класс</div>
+                                <div class="col-score">Баллы</div>
+                                <div class="col-achievement">Бейджи</div>
+                                <div class="col-badges">Уровень</div>
+                            </div>
+
+                            <div class="leaderboard-row rank-1">
+                                <div class="col-rank">🥇 1</div>
+                                <div class="col-name">
+                                    <span class="class-name">11А</span>
+                                    <span class="class-info">Учитель физики</span>
+                                </div>
+                                <div class="col-score">
+                                    <span class="score-value">2,450</span>
+                                    <span class="score-change">+150 за неделю</span>
+                                </div>
+                                <div class="col-achievement">
+                                    <span class="badge">⭐ Первое место</span>
+                                    <span class="badge">💡 LED-чемпион</span>
+                                    <span class="badge">🌱 Эко-герой</span>
+                                </div>
+                                <div class="col-badges">⭐⭐⭐⭐⭐</div>
+                            </div>
+
+                            <div class="leaderboard-row rank-2">
+                                <div class="col-rank">🥈 2</div>
+                                <div class="col-name">
+                                    <span class="class-name">10Б</span>
+                                    <span class="class-info">Учитель истории</span>
+                                </div>
+                                <div class="col-score">
+                                    <span class="score-value">2,180</span>
+                                    <span class="score-change">+120 за неделю</span>
+                                </div>
+                                <div class="col-achievement">
+                                    <span class="badge">💻 Сберегатель</span>
+                                    <span class="badge">🎯 Точность</span>
+                                </div>
+                                <div class="col-badges">⭐⭐⭐⭐</div>
+                            </div>
+
+                            <div class="leaderboard-row rank-3">
+                                <div class="col-rank">🥉 3</div>
+                                <div class="col-name">
+                                    <span class="class-name">9В</span>
+                                    <span class="class-info">Учитель математики</span>
+                                </div>
+                                <div class="col-score">
+                                    <span class="score-value">1,950</span>
+                                    <span class="score-change">+90 за неделю</span>
+                                </div>
+                                <div class="col-achievement">
+                                    <span class="badge">🚀 Возрастающий тренд</span>
+                                </div>
+                                <div class="col-badges">⭐⭐⭐⭐</div>
+                            </div>
+
+                            <div class="leaderboard-row rank-4">
+                                <div class="col-rank">4</div>
+                                <div class="col-name">
+                                    <span class="class-name">11Б</span>
+                                    <span class="class-info">Учитель химии</span>
+                                </div>
+                                <div class="col-score">
+                                    <span class="score-value">1,820</span>
+                                    <span class="score-change">+75 за неделю</span>
+                                </div>
+                                <div class="col-achievement">
+                                    <span class="badge">💪 Мотивация</span>
+                                </div>
+                                <div class="col-badges">⭐⭐⭐</div>
+                            </div>
+
+                            <div class="leaderboard-row rank-5">
+                                <div class="col-rank">5</div>
+                                <div class="col-name">
+                                    <span class="class-name">10А</span>
+                                    <span class="class-info">Учитель русского</span>
+                                </div>
+                                <div class="col-score">
+                                    <span class="score-value">1,650</span>
+                                    <span class="score-change">+60 за неделю</span>
+                                </div>
+                                <div class="col-achievement">
+                                    <span class="badge">📚 Активист</span>
+                                </div>
+                                <div class="col-badges">⭐⭐⭐</div>
+                            </div>
+
+                            <div class="leaderboard-row">
+                                <div class="col-rank">6</div>
+                                <div class="col-name">
+                                    <span class="class-name">9А</span>
+                                    <span class="class-info">Учитель английского</span>
+                                </div>
+                                <div class="col-score">
+                                    <span class="score-value">1,480</span>
+                                    <span class="score-change">+45 за неделю</span>
+                                </div>
+                                <div class="col-achievement">
+                                    <span class="badge">🎖️ Участник</span>
+                                </div>
+                                <div class="col-badges">⭐⭐⭐</div>
+                            </div>
+
+                            <div class="leaderboard-row">
+                                <div class="col-rank">7</div>
+                                <div class="col-name">
+                                    <span class="class-name">9Б</span>
+                                    <span class="class-info">Учитель биологии</span>
+                                </div>
+                                <div class="col-score">
+                                    <span class="score-value">1,200</span>
+                                    <span class="score-change">-20 за неделю</span>
+                                </div>
+                                <div class="col-achievement">
+                                    <span class="badge">🆕 Новичок</span>
+                                </div>
+                                <div class="col-badges">⭐⭐</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="achievement-system">
+                        <h3>🎖️ Система достижений</h3>
+                        <div class="achievements-grid">
+                            <div class="achievement-card">
+                                <div class="achievement-icon">⭐</div>
+                                <div class="achievement-name">Звезда Энергии</div>
+                                <div class="achievement-desc">Первое место в неделю</div>
+                            </div>
+
+                            <div class="achievement-card">
+                                <div class="achievement-icon">💡</div>
+                                <div class="achievement-name">LED-Чемпион</div>
+                                <div class="achievement-desc">100 баллов за месяц</div>
+                            </div>
+
+                            <div class="achievement-card">
+                                <div class="achievement-icon">🌱</div>
+                                <div class="achievement-name">Эко-Герой</div>
+                                <div class="achievement-desc">500 баллов за квартал</div>
+                            </div>
+
+                            <div class="achievement-card">
+                                <div class="achievement-icon">🚀</div>
+                                <div class="achievement-name">Восходящий Тренд</div>
+                                <div class="achievement-desc">3 недели роста подряд</div>
+                            </div>
+
+                            <div class="achievement-card">
+                                <div class="achievement-icon">💻</div>
+                                <div class="achievement-name">Сберегатель</div>
+                                <div class="achievement-desc">50 часов энергосбережения</div>
+                            </div>
+
+                            <div class="achievement-card">
+                                <div class="achievement-icon">🏅</div>
+                                <div class="achievement-name">Проверенный Эксперт</div>
+                                <div class="achievement-desc">1000 баллов всего</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="challenges-section">
+                        <h3>🎮 Активные челленджи</h3>
+                        <div class="challenges-list">
+                            <div class="challenge-card">
+                                <div class="challenge-header">
+                                    <h4>💡 "Проектор-вызов"</h4>
+                                    <span class="time-remaining">7 дней осталось</span>
+                                </div>
+                                <p>Класс, который выключит проектор сразу после урока, получит 50 баллов.</p>
+                                <div class="challenge-participants">
+                                    <span class="participants-count">8 классов участвуют</span>
+                                </div>
+                                <div class="challenge-progress">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 65%"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="challenge-card">
+                                <div class="challenge-header">
+                                    <h4>🌍 "Эко-Дневной Марафон"</h4>
+                                    <span class="time-remaining">Каждый день</span>
+                                </div>
+                                <p>Сегодняшний класс с наименьшим расходом энергии получит +100 баллов!</p>
+                                <div class="challenge-participants">
+                                    <span class="participants-count">Все классы</span>
+                                </div>
+                                <div class="challenge-progress">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 40%"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="challenge-card">
+                                <div class="challenge-header">
+                                    <h4>💻 "Режим Сна ПК"</h4>
+                                    <span class="time-remaining">14 дней осталось</span>
+                                </div>
+                                <p>Настройте режим сна на всех компьютерах класса - получите бейдж!</p>
+                                <div class="challenge-participants">
+                                    <span class="participants-count">5 классов участвуют</span>
+                                </div>
+                                <div class="challenge-progress">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 20%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Analytics Section -->
+            <section id="analytics" class="section">
+                <div class="container">
+                    <div class="section-header">
+                        <h3>📈 Аналитика и Статистика</h3>
+                        <p class="subtitle">Подробный анализ энергопотребления</p>
+                    </div>
+
+                    <div class="analytics-grid">
+                        <div class="analytics-chart">
+                            <h4>Потребление за месяц</h4>
+                            <canvas id="monthlyChart"></canvas>
+                        </div>
+
+                        <div class="analytics-chart">
+                            <h4>Распределение по дням недели</h4>
+                            <canvas id="weeklyDistributionChart"></canvas>
+                        </div>
+
+                        <div class="analytics-stats">
+                            <div class="stat-item">
+                                <span class="stat-label">Максимальный расход</span>
+                                <span class="stat-amount">145 кВт·ч</span>
+                                <span class="stat-date">20 февраля (холодный день)</span>
+                            </div>
+
+                            <div class="stat-item">
+                                <span class="stat-label">Минимальный расход</span>
+                                <span class="stat-amount">65 кВт·ч</span>
+                                <span class="stat-date">16 февраля (выходной)</span>
+                            </div>
+
+                            <div class="stat-item">
+                                <span class="stat-label">Средний расход</span>
+                                <span class="stat-amount">108 кВт·ч</span>
+                                <span class="stat-date">в день за февраль</span>
+                            </div>
+
+                            <div class="stat-item">
+                                <span class="stat-label">Сэкономлено</span>
+                                <span class="stat-amount success">42 кВт·ч</span>
+                                <span class="stat-date">благодаря рекомендациям</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="comparison-section">
+                        <h3>Сравнение периодов</h3>
+                        <div class="comparison-grid">
+                            <div class="comparison-card">
+                                <h4>Февраль vs Январь</h4>
+                                <div class="comparison-value">
+                                    <span class="value">-5%</span>
+                                    <span class="label">Снижение расхода</span>
+                                </div>
+                                <div class="comparison-details">
+                                    <p>Фев: 3,150 кВт·ч</p>
+                                    <p>Янв: 3,315 кВт·ч</p>
+                                </div>
+                            </div>
+
+                            <div class="comparison-card">
+                                <h4>2026 vs 2025</h4>
+                                <div class="comparison-value">
+                                    <span class="value">-12%</span>
+                                    <span class="label">Улучшение за год</span>
+                                </div>
+                                <div class="comparison-details">
+                                    <p>2026: на пути к экономии</p>
+                                    <p>2025: базовый уровень</p>
+                                </div>
+                            </div>
+
+                            <div class="comparison-card">
+                                <h4>Целевой показатель</h4>
+                                <div class="comparison-value">
+                                    <span class="value">78%</span>
+                                    <span class="label">Достижение цели</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 78%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Profile Section -->
+            <section id="profile" class="section">
+                <div class="container">
+                    <div class="section-header">
+                        <h3>👤 Мой Профиль</h3>
+                        <p class="subtitle">Управление учётной записью и статистикой</p>
+                    </div>
+
+                    <div class="profile-layout">
+                        <!-- Left Column -->
+                        <div class="profile-column">
+                            <!-- Profile Header Card -->
+                            <div class="profile-card profile-header-card">
+                                <div class="profile-avatar">
+                                    <img src="https://via.placeholder.com/150" alt="Профиль">
+                                    <span class="edit-avatar">📷</span>
+                                </div>
+                                <div class="profile-info">
+                                    <h2 id="profileName">Администратор школы</h2>
+                                    <p class="profile-role">Администратор системы</p>
+                                    <p class="profile-email">admin@school.kz</p>
+                                    <button class="btn-primary" id="editProfileBtn">✏️ Редактировать профиль</button>
+                                </div>
+                            </div>
+
+                            <!-- Personal Info -->
+                            <div class="profile-card">
+                                <h3>📋 Личная информация</h3>
+                                <div class="profile-form">
+                                    <div class="form-group">
+                                        <label>Имя</label>
+                                        <input type="text" value="Администратор" id="nameInput" disabled>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Фамилия</label>
+                                        <input type="text" value="Школы" id="lastnameInput" disabled>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Email</label>
+                                        <input type="email" value="admin@school.kz" id="emailInput" disabled>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Телефон</label>
+                                        <input type="tel" value="+7 (700) 123-45-67" id="phoneInput" disabled>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Должность</label>
+                                        <input type="text" value="Директор школы" id="positionInput" disabled>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Security Settings -->
+                            <div class="profile-card">
+                                <h3>🔐 Безопасность</h3>
+                                <div class="security-options">
+                                    <div class="security-option">
+                                        <span class="security-label">Пароль</span>
+                                        <button class="btn-secondary">Изменить пароль</button>
+                                    </div>
+                                    <div class="security-option">
+                                        <span class="security-label">Двухфакторная аутентификация</span>
+                                        <button class="btn-secondary">Включить 2FA</button>
+                                    </div>
+                                    <div class="security-option">
+                                        <span class="security-label">Активные сессии</span>
+                                        <button class="btn-secondary">Управлять сессиями</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Column -->
+                        <div class="profile-column">
+                            <!-- Statistics Card -->
+                            <div class="profile-card stats-card">
+                                <h3>📊 Моя Статистика</h3>
+                                <div class="stats-grid-profile">
+                                    <div class="stat-box">
+                                        <span class="stat-icon">⚡</span>
+                                        <span class="stat-label">Общая экономия</span>
+                                        <span class="stat-value">2,450 кВт·ч</span>
+                                    </div>
+                                    <div class="stat-box">
+                                        <span class="stat-icon">💰</span>
+                                        <span class="stat-label">Сэкономлено денег</span>
+                                        <span class="stat-value">31,360₸</span>
+                                    </div>
+                                    <div class="stat-box">
+                                        <span class="stat-icon">🏆</span>
+                                        <span class="stat-label">Текущий рейтинг</span>
+                                        <span class="stat-value">#1 из 15</span>
+                                    </div>
+                                    <div class="stat-box">
+                                        <span class="stat-icon">🎖️</span>
+                                        <span class="stat-label">Достижения</span>
+                                        <span class="stat-value">8 бейджей</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Achievements -->
+                            <div class="profile-card">
+                                <h3>🎖️ Мои Достижения</h3>
+                                <div class="my-achievements">
+                                    <div class="achievement-item achieved">
+                                        <span class="achievement-emoji">⭐</span>
+                                        <span class="achievement-title">Звезда Энергии</span>
+                                        <span class="achievement-date">Получено 15 февраля</span>
+                                    </div>
+                                    <div class="achievement-item achieved">
+                                        <span class="achievement-emoji">💡</span>
+                                        <span class="achievement-title">LED-Чемпион</span>
+                                        <span class="achievement-date">Получено 10 февраля</span>
+                                    </div>
+                                    <div class="achievement-item achieved">
+                                        <span class="achievement-emoji">🌱</span>
+                                        <span class="achievement-title">Эко-Герой</span>
+                                        <span class="achievement-date">Получено 5 февраля</span>
+                                    </div>
+                                    <div class="achievement-item achieved">
+                                        <span class="achievement-emoji">🚀</span>
+                                        <span class="achievement-title">Восходящий Тренд</span>
+                                        <span class="achievement-date">Получено 28 января</span>
+                                    </div>
+                                    <div class="achievement-item achieved">
+                                        <span class="achievement-emoji">💻</span>
+                                        <span class="achievement-title">Сберегатель</span>
+                                        <span class="achievement-date">Получено 20 января</span>
+                                    </div>
+                                    <div class="achievement-item achieved">
+                                        <span class="achievement-emoji">🏅</span>
+                                        <span class="achievement-title">Проверенный Эксперт</span>
+                                        <span class="achievement-date">Получено 15 января</span>
+                                    </div>
+                                    <div class="achievement-item achieved">
+                                        <span class="achievement-emoji">📚</span>
+                                        <span class="achievement-title">Активист</span>
+                                        <span class="achievement-date">Получено 10 января</span>
+                                    </div>
+                                    <div class="achievement-item achieved">
+                                        <span class="achievement-emoji">🎯</span>
+                                        <span class="achievement-title">Точность</span>
+                                        <span class="achievement-date">Получено 5 января</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Preferences -->
+                            <div class="profile-card">
+                                <h3>⚙️ Предпочтения</h3>
+                                <div class="preferences-list">
+                                    <div class="preference-item">
+                                        <span class="preference-label">📧 Email уведомления</span>
+                                        <div class="toggle-switch">
+                                            <input type="checkbox" id="emailNotif" checked>
+                                            <label for="emailNotif"></label>
+                                        </div>
+                                    </div>
+                                    <div class="preference-item">
+                                        <span class="preference-label">📱 Push уведомления</span>
+                                        <div class="toggle-switch">
+                                            <input type="checkbox" id="pushNotif" checked>
+                                            <label for="pushNotif"></label>
+                                        </div>
+                                    </div>
+                                    <div class="preference-item">
+                                        <span class="preference-label">🌙 Тёмная тема</span>
+                                        <div class="toggle-switch">
+                                            <input type="checkbox" id="darkTheme">
+                                            <label for="darkTheme"></label>
+                                        </div>
+                                    </div>
+                                    <div class="preference-item">
+                                        <span class="preference-label">📊 Еженедельный отчёт</span>
+                                        <div class="toggle-switch">
+                                            <input type="checkbox" id="weeklyReport" checked>
+                                            <label for="weeklyReport"></label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Activity Log -->
+                            <div class="profile-card">
+                                <h3>📝 Недавняя активность</h3>
+                                <div class="activity-list">
+                                    <div class="activity-item">
+                                        <span class="activity-icon">✅</span>
+                                        <div class="activity-content">
+                                            <span class="activity-text">Принял рекомендацию "Выключайте проекторы"</span>
+                                            <span class="activity-time">2 часа назад</span>
+                                        </div>
+                                    </div>
+                                    <div class="activity-item">
+                                        <span class="activity-icon">🎖️</span>
+                                        <div class="activity-content">
+                                            <span class="activity-text">Получено достижение "LED-Чемпион"</span>
+                                            <span class="activity-time">Вчера в 14:30</span>
+                                        </div>
+                                    </div>
+                                    <div class="activity-item">
+                                        <span class="activity-icon">🏆</span>
+                                        <div class="activity-content">
+                                            <span class="activity-text">Занял 1-е место в рейтинге</span>
+                                            <span class="activity-time">3 дня назад</span>
+                                        </div>
+                                    </div>
+                                    <div class="activity-item">
+                                        <span class="activity-icon">⚡</span>
+                                        <div class="activity-content">
+                                            <span class="activity-text">Активирован режим Эко-дня</span>
+                                            <span class="activity-time">5 дней назад</span>
+                                        </div>
+                                    </div>
+                                    <div class="activity-item">
+                                        <span class="activity-icon">📊</span>
+                                        <div class="activity-content">
+                                            <span class="activity-text">Просмотрен отчёт по аналитике</span>
+                                            <span class="activity-time">1 неделю назад</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Export and Support -->
+                            <div class="profile-card">
+                                <h3>📥 Данные и поддержка</h3>
+                                <div class="data-actions">
+                                    <button class="btn-secondary">📊 Экспортировать данные</button>
+                                    <button class="btn-secondary">📞 Служба поддержки</button>
+                                    <button class="btn-secondary btn-danger">🚪 Выход</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Profile Edit Modal -->
+    <div id="profileModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Редактирование профиля</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Имя</label>
+                    <input type="text" id="editName" placeholder="Введите имя">
+                </div>
+                <div class="form-group">
+                    <label>Фамилия</label>
+                    <input type="text" id="editLastname" placeholder="Введите фамилию">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="editEmail" placeholder="Введите email">
+                </div>
+                <div class="form-group">
+                    <label>Телефон</label>
+                    <input type="tel" id="editPhone" placeholder="Введите телефон">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" id="modalCancel">Отмена</button>
+                <button class="btn-primary">Сохранить</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
